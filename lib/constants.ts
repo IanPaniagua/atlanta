@@ -22,7 +22,7 @@ const PRODUCT_IMAGES = [
 ]
 
 function getRandomProductImage(index: number): string {
-  return PRODUCT_IMAGES[index % PRODUCT_IMAGES.length]
+  return PRODUCT_IMAGES[index % PRODUCT_IMAGES.length] ?? PRODUCT_IMAGES[0]!
 }
 
 export const PRODUCTS: Product[] = [
