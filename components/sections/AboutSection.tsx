@@ -25,9 +25,12 @@ export default function AboutSection() {
             </div>
           ))}
         </div>
-        {/* TODO: Replace with real facility photo */}
-        <div className="mt-8 w-full rounded-xl bg-neutral-200 h-48 flex items-center justify-center">
-          <p className="text-neutral-400 text-sm">Foto de instalaciones — próximamente</p>
+        <div className="mt-8 w-full rounded-xl overflow-hidden">
+          <img
+            src="/images/camion.png"
+            alt="Equipo e instalaciones de Atlanta Pinturas"
+            className="w-full object-contain"
+          />
         </div>
       </div>
     </section>

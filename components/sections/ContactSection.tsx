@@ -12,10 +12,10 @@ export default function ContactSection() {
           centered
         />
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-stretch">
           <ContactForm />
 
-          <div>
+          <div className="flex flex-col">
             {/* WhatsApp card */}
             <div className="rounded-xl border border-success bg-success/5 p-6">
               <div className="flex items-center gap-3 mb-3">
@@ -46,18 +46,14 @@ export default function ContactSection() {
                 </svg>
                 <span className="text-neutral-900">Lima, Perú</span>
               </div>
-              <div className="flex items-center gap-3">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" className="text-neutral-600 shrink-0" aria-hidden="true">
-                  <path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm4.24 16L11 13.99V7h1.5v6.25l4.5 2.67-1.26 2.08z"/>
-                </svg>
-                <span className="text-sm text-neutral-600">Lun–Vie 8am–6pm, Sáb 8am–1pm</span>
-              </div>
             </div>
 
-            {/* Google Maps embed placeholder */}
-            {/* TODO: Replace src with real Google Maps embed URL */}
-            <div className="mt-6 rounded-lg overflow-hidden w-full h-48 bg-neutral-100 flex items-center justify-center border border-neutral-200">
-              <p className="text-sm text-neutral-400">Mapa — reemplazar con embed de Google Maps</p>
+            <div className="mt-6 rounded-lg overflow-hidden w-full flex-1 min-h-[160px]">
+              <img
+                src="/images/contact-telef.jpg"
+                alt="Atención al cliente Atlanta Pinturas"
+                className="w-full h-full object-cover rounded-lg"
+              />
             </div>
           </div>
         </div>

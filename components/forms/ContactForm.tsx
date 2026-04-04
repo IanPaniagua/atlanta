@@ -51,106 +51,108 @@ export default function ContactForm() {
   const errorClass = 'mt-1 text-xs text-error'
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-5">
-      {/* Honeypot */}
-      <input
-        type="text"
-        style={{ display: 'none' }}
-        tabIndex={-1}
-        autoComplete="off"
-        aria-hidden="true"
-        {...register('website')}
-      />
-
-      {/* Name */}
-      <div>
-        <label htmlFor="name" className={labelClass}>Nombre completo *</label>
+    <form onSubmit={handleSubmit(onSubmit)} noValidate className="flex flex-col h-full gap-5">
+      <div className="space-y-5 flex-1">
+        {/* Honeypot */}
         <input
-          id="name"
           type="text"
-          placeholder="Juan Pérez"
-          className={inputClass}
-          aria-describedby={errors.name ? 'name-error' : undefined}
-          {...register('name')}
+          style={{ display: 'none' }}
+          tabIndex={-1}
+          autoComplete="off"
+          aria-hidden="true"
+          {...register('website')}
         />
-        {errors.name && <p id="name-error" className={errorClass} role="alert">{errors.name.message}</p>}
-      </div>
 
-      {/* Phone */}
-      <div>
-        <label htmlFor="phone" className={labelClass}>WhatsApp / Teléfono *</label>
-        <input
-          id="phone"
-          type="tel"
-          placeholder="987 654 321"
-          className={inputClass}
-          aria-describedby={errors.phone ? 'phone-error' : undefined}
-          {...register('phone')}
-        />
-        {errors.phone && <p id="phone-error" className={errorClass} role="alert">{errors.phone.message}</p>}
-      </div>
+        {/* Name */}
+        <div>
+          <label htmlFor="name" className={labelClass}>Nombre completo *</label>
+          <input
+            id="name"
+            type="text"
+            placeholder="Juan Pérez"
+            className={inputClass}
+            aria-describedby={errors.name ? 'name-error' : undefined}
+            {...register('name')}
+          />
+          {errors.name && <p id="name-error" className={errorClass} role="alert">{errors.name.message}</p>}
+        </div>
 
-      {/* Company */}
-      <div>
-        <label htmlFor="company" className={labelClass}>Empresa u Obra (opcional)</label>
-        <input
-          id="company"
-          type="text"
-          placeholder="Constructora Ejemplo SAC"
-          className={inputClass}
-          {...register('company')}
-        />
-      </div>
+        {/* Phone */}
+        <div>
+          <label htmlFor="phone" className={labelClass}>WhatsApp / Teléfono *</label>
+          <input
+            id="phone"
+            type="tel"
+            placeholder="987 654 321"
+            className={inputClass}
+            aria-describedby={errors.phone ? 'phone-error' : undefined}
+            {...register('phone')}
+          />
+          {errors.phone && <p id="phone-error" className={errorClass} role="alert">{errors.phone.message}</p>}
+        </div>
 
-      {/* Role */}
-      <div>
-        <label htmlFor="role" className={labelClass}>¿Cómo nos contactas? *</label>
-        <select
-          id="role"
-          className={inputClass}
-          aria-describedby={errors.role ? 'role-error' : undefined}
-          {...register('role')}
-        >
-          <option value="">Selecciona una opción</option>
-          <option value="maestro_pintor">Maestro Pintor</option>
-          <option value="contratista">Contratista / Empresa</option>
-          <option value="distribuidor">Interesado en ser distribuidor</option>
-          <option value="otro">Otro</option>
-        </select>
-        {errors.role && <p id="role-error" className={errorClass} role="alert">{errors.role.message}</p>}
-      </div>
+        {/* Company */}
+        <div>
+          <label htmlFor="company" className={labelClass}>Empresa u Obra (opcional)</label>
+          <input
+            id="company"
+            type="text"
+            placeholder="Constructora Ejemplo SAC"
+            className={inputClass}
+            {...register('company')}
+          />
+        </div>
 
-      {/* Product */}
-      <div>
-        <label htmlFor="productInterest" className={labelClass}>Producto de interés *</label>
-        <select
-          id="productInterest"
-          className={inputClass}
-          aria-describedby={errors.productInterest ? 'product-error' : undefined}
-          {...register('productInterest')}
-        >
-          <option value="">Selecciona un producto</option>
-          <option value="latex">Látex</option>
-          <option value="esmalte">Esmalte Sintético</option>
-          <option value="trafico">Pintura para Tráfico</option>
-          <option value="especiales">Recubrimientos Especiales</option>
-          <option value="varios">Varios</option>
-        </select>
-        {errors.productInterest && <p id="product-error" className={errorClass} role="alert">{errors.productInterest.message}</p>}
-      </div>
+        {/* Role */}
+        <div>
+          <label htmlFor="role" className={labelClass}>¿Cómo nos contactas? *</label>
+          <select
+            id="role"
+            className={inputClass}
+            aria-describedby={errors.role ? 'role-error' : undefined}
+            {...register('role')}
+          >
+            <option value="">Selecciona una opción</option>
+            <option value="maestro_pintor">Maestro Pintor</option>
+            <option value="contratista">Contratista / Empresa</option>
+            <option value="distribuidor">Interesado en ser distribuidor</option>
+            <option value="otro">Otro</option>
+          </select>
+          {errors.role && <p id="role-error" className={errorClass} role="alert">{errors.role.message}</p>}
+        </div>
 
-      {/* Message */}
-      <div>
-        <label htmlFor="message" className={labelClass}>Mensaje *</label>
-        <textarea
-          id="message"
-          rows={4}
-          placeholder="Cuéntanos sobre tu proyecto..."
-          className={`${inputClass} min-h-[120px] resize-y`}
-          aria-describedby={errors.message ? 'message-error' : undefined}
-          {...register('message')}
-        />
-        {errors.message && <p id="message-error" className={errorClass} role="alert">{errors.message.message}</p>}
+        {/* Product */}
+        <div>
+          <label htmlFor="productInterest" className={labelClass}>Producto de interés *</label>
+          <select
+            id="productInterest"
+            className={inputClass}
+            aria-describedby={errors.productInterest ? 'product-error' : undefined}
+            {...register('productInterest')}
+          >
+            <option value="">Selecciona un producto</option>
+            <option value="latex">Látex</option>
+            <option value="esmalte">Esmalte Sintético</option>
+            <option value="trafico">Pintura para Tráfico</option>
+            <option value="especiales">Recubrimientos Especiales</option>
+            <option value="varios">Varios</option>
+          </select>
+          {errors.productInterest && <p id="product-error" className={errorClass} role="alert">{errors.productInterest.message}</p>}
+        </div>
+
+        {/* Message */}
+        <div>
+          <label htmlFor="message" className={labelClass}>Mensaje *</label>
+          <textarea
+            id="message"
+            rows={4}
+            placeholder="Cuéntanos sobre tu proyecto..."
+            className={`${inputClass} min-h-[120px] resize-y`}
+            aria-describedby={errors.message ? 'message-error' : undefined}
+            {...register('message')}
+          />
+          {errors.message && <p id="message-error" className={errorClass} role="alert">{errors.message.message}</p>}
+        </div>
       </div>
 
       {/* Submit */}

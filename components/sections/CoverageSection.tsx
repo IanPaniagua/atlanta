@@ -13,9 +13,9 @@ export default function CoverageSection() {
           centered
         />
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
           {/* Peru Map */}
-          <div className="max-w-sm mx-auto lg:mx-0 w-full">
+          <div className="w-full">
             <PeruMap />
           </div>
 

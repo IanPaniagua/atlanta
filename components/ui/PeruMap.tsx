@@ -44,10 +44,10 @@ export default function PeruMap() {
         projection="geoMercator"
         projectionConfig={{
           center: [-75.5, -9.5],
-          scale: 1100,
+          scale: 1400,
         }}
-        width={400}
-        height={520}
+        width={500}
+        height={620}
         style={{ width: '100%', height: 'auto' }}
       >
         <Geographies geography={GEO_URL}>
