@@ -13,13 +13,25 @@ export function buildWhatsAppUrl(message: string): string {
   return `${WHATSAPP_BASE_URL}?text=${encodeURIComponent(message)}`
 }
 
+// Imágenes de productos — asignadas aleatoriamente
+const PRODUCT_IMAGES = [
+  '/images/products/satinado.jpg',
+  '/images/products/sellacrill.jpg',
+  '/images/products/sellador.jpg',
+  '/images/products/vinicolor.jpg',
+]
+
+function getRandomProductImage(index: number): string {
+  return PRODUCT_IMAGES[index % PRODUCT_IMAGES.length]
+}
+
 export const PRODUCTS: Product[] = [
   {
     id: 'latex',
     name: 'Látex Interior y Exterior',
     description: 'Alta cobertura y resistencia a la intemperie. Para todo tipo de superficie.',
     sizes: ['Cuarto de galón', 'Galón', 'Balde 4 gal', 'Balde 20 gal'],
-    imageSrc: '/images/products/latex.webp',
+    imageSrc: getRandomProductImage(0),
     whatsappMessage: 'Hola, quisiera cotizar Látex Interior/Exterior de Atlanta Pinturas.',
   },
   {
@@ -27,7 +39,7 @@ export const PRODUCTS: Product[] = [
     name: 'Esmalte Sintético',
     description: 'Acabado brillante duradero para madera y metal. Secado rápido.',
     sizes: ['Cuarto de galón', 'Galón', 'Balde 4 gal'],
-    imageSrc: '/images/products/esmalte.webp',
+    imageSrc: getRandomProductImage(1),
     whatsappMessage: 'Hola, quisiera cotizar Esmalte Sintético de Atlanta Pinturas.',
   },
   {
@@ -35,7 +47,7 @@ export const PRODUCTS: Product[] = [
     name: 'Pintura para Tráfico',
     description: 'Demarcación de pavimentos, estacionamientos y pistas. Alta visibilidad.',
     sizes: ['Galón', 'Balde 4 gal', 'Balde 20 gal'],
-    imageSrc: '/images/products/trafico.webp',
+    imageSrc: getRandomProductImage(2),
     whatsappMessage: 'Hola, quisiera cotizar Pintura para Tráfico de Atlanta Pinturas.',
   },
   {
@@ -43,7 +55,7 @@ export const PRODUCTS: Product[] = [
     name: 'Recubrimientos Especiales',
     description: 'Impermeabilizantes, anticorrosivos y acabados técnicos para obra civil.',
     sizes: ['Galón', 'Balde 4 gal', 'Balde 20 gal'],
-    imageSrc: '/images/products/especiales.webp',
+    imageSrc: getRandomProductImage(3),
     whatsappMessage: 'Hola, quisiera cotizar Recubrimientos Especiales de Atlanta Pinturas.',
   },
 ]
@@ -56,6 +68,7 @@ export const TESTIMONIALS: Testimonial[] = [
     role: 'Maestro Pintor',
     location: 'San Juan de Lurigancho, Lima',
     projectType: 'Edificios residenciales',
+    avatar: 'https://ui-avatars.com/api/?name=Roberto+C&background=1A1A2E&color=fff&size=96&bold=true',
   },
   {
     id: '2',
@@ -65,6 +78,9 @@ export const TESTIMONIALS: Testimonial[] = [
     location: 'Surco, Lima',
     projectType: 'Proyecto de 24 departamentos',
     badge: 'Constructora',
+    avatar: 'https://ui-avatars.com/api/?name=Patricia+M&background=C8102E&color=fff&size=96&bold=true',
+    company: 'Constructora Lima Sur',
+    companyLogo: '/logo.png',
   },
   {
     id: '3',
@@ -74,6 +90,7 @@ export const TESTIMONIALS: Testimonial[] = [
     location: 'Trujillo, La Libertad',
     projectType: 'Viviendas unifamiliares',
     badge: 'Provincia',
+    avatar: 'https://ui-avatars.com/api/?name=Marco+A&background=2D8B82&color=fff&size=96&bold=true',
   },
   {
     id: '4',
@@ -82,6 +99,7 @@ export const TESTIMONIALS: Testimonial[] = [
     role: 'Contratista',
     location: 'Callao, Lima',
     projectType: 'Obras de mediana escala',
+    avatar: 'https://ui-avatars.com/api/?name=Carlos+H&background=4B7FA8&color=fff&size=96&bold=true',
   },
   {
     id: '5',
@@ -90,6 +108,7 @@ export const TESTIMONIALS: Testimonial[] = [
     role: 'Maestro Pintor',
     location: 'Breña, Lima',
     projectType: 'Edificio de 3 pisos',
+    avatar: 'https://ui-avatars.com/api/?name=Luis+F&background=B85E3C&color=fff&size=96&bold=true',
   },
 ]
 

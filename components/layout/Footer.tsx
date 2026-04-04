@@ -11,13 +11,13 @@ export default function Footer() {
           <div>
             <div className="flex items-center gap-2 mb-3">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/logo.svg" alt="Atlanta Pinturas" width={36} height={36} />
+              <img src="/logo.png" alt="Atlanta Pinturas" width={36} height={36} />
               <span className="font-heading font-semibold text-lg">Atlanta Pinturas</span>
             </div>
             <p className="text-white/60 text-sm italic mb-4">La pintura del maestro que sabe calcular</p>
             <div className="space-y-2 text-sm text-white/80">
               <p>Lima, Perú</p>
-              <p>01-XXX-XXXX / 9XX-XXX-XXX</p>
+              <p>+51 934 557 330</p>
               <a
                 href={whatsappUrl}
                 target="_blank"

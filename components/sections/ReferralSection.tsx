@@ -40,19 +40,21 @@ export default function ReferralSection() {
           centered
         />
 
-        <div className="flex flex-col md:flex-row items-center justify-center gap-6 md:gap-12 mb-10">
+        <div className="flex flex-col md:flex-row items-start justify-center gap-4 md:gap-6 mb-10">
           {steps.map((step, i) => (
-            <div key={step.label} className="flex flex-col items-center gap-3 max-w-[180px]">
-              <div className="flex h-16 w-16 items-center justify-center rounded-full bg-white shadow-card border border-neutral-200">
-                {step.icon}
+            <>
+              <div key={step.label} className="flex flex-col items-center gap-3 w-[160px]">
+                <div className="flex h-16 w-16 items-center justify-center rounded-full bg-white shadow-card border border-neutral-200">
+                  {step.icon}
+                </div>
+                <p className="text-sm text-neutral-900 text-center">{step.label}</p>
               </div>
-              <p className="text-sm text-neutral-900 text-center">{step.label}</p>
               {i < steps.length - 1 && (
-                <svg className="hidden md:block" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <svg key={`arrow-${i}`} className="hidden md:block mt-5 shrink-0 text-neutral-400" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                   <path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6z"/>
                 </svg>
               )}
-            </div>
+            </>
           ))}
         </div>
 

@@ -44,6 +44,9 @@ export interface Testimonial {
   location: string
   projectType: string
   badge?: 'Constructora' | 'Provincia'
+  avatar?: string       // URL foto de perfil
+  companyLogo?: string  // URL logo de empresa
+  company?: string      // Nombre de la empresa
 }
 
 export interface CoverageData {

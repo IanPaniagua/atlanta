@@ -43,7 +43,7 @@ export default function Navbar() {
           {/* Logo */}
           <Link href="#inicio" className="flex items-center gap-2 focus:ring-2 focus:ring-primary rounded">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/logo.svg" alt="Atlanta Pinturas logo" width={36} height={36} />
+            <img src="/logo.png" alt="Atlanta Pinturas logo" width={36} height={36} />
             <span className="font-heading font-semibold text-lg tracking-wide">Atlanta Pinturas</span>
           </Link>
 
